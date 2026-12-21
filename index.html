@@ -1,0 +1,574 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ASTRØ GOLD</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --gold:#FFD700;
+  --metal:#D4AF37;
+  --bg:#070707;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{background:var(--bg);color:white;font-family:Inter,sans-serif}
+nav{
+  position:sticky;top:0;z-index:20;
+  display:flex;justify-content:space-between;align-items:center;
+  padding:18px 6%;background:#090909ed;
+  backdrop-filter:blur(15px);border-bottom:1px solid #493c15;
+}
+.logo{font:900 21px Orbitron;color:var(--gold);letter-spacing:3px}
+nav a{color:#ddd0a0;text-decoration:none;margin-left:16px;font-size:11px}
+nav a:hover{color:var(--gold)}
+.hero{
+  min-height:60vh;padding:90px 20px;
+  display:flex;flex-direction:column;justify-content:center;
+  align-items:center;text-align:center;
+  background:radial-gradient(ellipse,#49360e,#070707 75%);
+}
+.eyebrow{color:var(--gold);letter-spacing:5px;font-size:11px}
+h1{font:900 clamp(42px,8vw,90px) Orbitron;color:var(--gold);margin:20px 0;text-shadow:0 0 35px #d4af3755}
+.hero p{color:#c4b991;max-width:550px;line-height:1.8}
+.gold-btn{
+  display:inline-block;margin-top:25px;padding:14px 25px;
+  border:0;border-radius:30px;
+  background:linear-gradient(120deg,#ffe98a,#c99719);
+  color:#171006;font-weight:900;text-decoration:none;cursor:pointer;
+}
+.section-title{text-align:center;padding:65px 15px 30px}
+.section-title h2{font:700 28px Orbitron;color:var(--gold)}
+.section-title p{color:#c1b58e;margin-top:12px;font-size:13px}
+
+/* SOLAR SYSTEM */
+.space-section{padding:20px 15px 75px}
+.space-scene{
+  position:relative;width:min(100%,1000px);height:580px;
+  margin:auto;overflow:hidden;border:1px solid #66501d;
+  border-radius:22px;
+  background:radial-gradient(ellipse at center,#29200c,#050505 85%);
+}
+.space-scene canvas{position:absolute;inset:0;width:100%;height:100%;z-index:1}
+.scene-label{
+  position:absolute;bottom:15px;left:0;right:0;
+  z-index:3;text-align:center;color:#d9c47d;
+  font-size:11px;letter-spacing:2px;pointer-events:none;
+}
+.controls{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:12px;padding:20px}
+.controls button{
+  background:#1c180c;border:1px solid var(--metal);
+  color:var(--gold);padding:10px 15px;border-radius:10px;cursor:pointer;
+}
+.controls label{color:#d5c89d;font-size:12px}
+.controls input{accent-color:var(--gold)}
+.selected-info{
+  max-width:700px;margin:10px auto;padding:22px;
+  text-align:center;background:#15120b;
+  border:1px solid #594719;border-radius:16px;
+}
+.selected-info h3{color:var(--gold);font:700 22px Orbitron;margin-bottom:8px}
+.selected-info p{color:#c4b991;line-height:1.7;font-size:13px}
+
+/* PLANET CARDS */
+.planet-list{max-width:1100px;margin:auto;padding:0 20px 70px}
+.planet-card{
+  display:grid;grid-template-columns:240px 1fr;
+  align-items:center;gap:30px;padding:25px;margin:20px 0;
+  background:linear-gradient(120deg,#19160e,#0c0b08);
+  border:1px solid #403417;border-radius:20px;
+  transition:.3s;scroll-margin-top:100px;
+}
+.planet-card:hover,.planet-card.active{
+  border-color:var(--gold);
+  box-shadow:0 0 25px #d4af3720;
+}
+.planet-art{height:190px;display:grid;place-items:center}
+.planet-art canvas{width:100%;height:190px}
+.planet-info h3{font:700 25px Orbitron;color:var(--gold);margin:10px 0}
+.planet-info p{color:#bdb49a;line-height:1.7;font-size:13px}
+.planet-stats{display:flex;gap:10px;flex-wrap:wrap;margin:15px 0}
+.stat{padding:10px;background:#211b0d;border-radius:9px;font-size:11px;color:#e0d1a0}
+.stat strong{display:block;color:var(--gold);margin-top:5px}
+.more-btn{
+  background:transparent;color:var(--gold);
+  border:1px solid var(--metal);padding:9px 15px;
+  border-radius:20px;cursor:pointer;
+}
+.extra{display:none;color:#c5b995;font-size:13px;line-height:1.7;margin-top:12px}
+.extra.show{display:block}
+.sun-card{border-color:#a47c24}
+
+/* GAME */
+#game{padding:80px 20px;background:radial-gradient(ellipse,#30230a,#080705 70%)}
+.game-heading{text-align:center}
+.game-heading h2{font:700 clamp(25px,5vw,38px) Orbitron;color:var(--gold);margin:15px 0}
+.game-heading p{color:#c4b991;font-size:13px}
+.game-box{
+  max-width:650px;margin:35px auto 0;padding:28px;
+  background:#12100b;border:1px solid #72591d;
+  border-radius:22px;
+}
+.game-stats{display:flex;justify-content:space-around;flex-wrap:wrap;gap:12px;color:#e4d39d;font-size:13px}
+.game-stats strong{color:var(--gold)}
+.progress{height:7px;background:#302819;border-radius:10px;margin:22px 0;overflow:hidden}
+#progress{height:100%;width:0;background:var(--gold);transition:.3s}
+#game-content{text-align:center}
+#game-content h3{font:700 21px Orbitron;color:var(--gold);margin:18px 0}
+#game-content p{color:#c4b991;line-height:1.7;font-size:13px;margin:15px 0}
+.answers{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:25px}
+.answer-btn{
+  background:#211b0d;color:#f5e7b7;border:1px solid #72591d;
+  padding:13px;border-radius:10px;cursor:pointer;
+}
+.answer-btn:hover:not(:disabled){background:#493813;border-color:var(--gold)}
+#feedback{min-height:28px;text-align:center;margin-top:18px;font-size:13px}
+footer{padding:35px;text-align:center;color:#82764f;border-top:1px solid #332a15;font-size:12px}
+
+@media(max-width:650px){
+ nav{padding:15px 4%}nav a{margin-left:7px;font-size:9px}
+ .space-scene{height:430px}
+ .planet-card{grid-template-columns:1fr;gap:5px}
+ .planet-art{height:150px}.planet-art canvas{height:150px}
+ .answers{grid-template-columns:1fr}
+}
+</style>
+</head>
+
+<body>
+<nav>
+  <div class="logo">ASTRØ GOLD.</div>
+  <div>
+    <a href="#home">HOME</a>
+    <a href="#solar">SOLAR SYSTEM</a>
+    <a href="#planets">PLANETS</a>
+    <a href="#game">GAME</a>
+  </div>
+</nav>
+
+<header class="hero" id="home">
+  <div class="eyebrow">THE UNIVERSE • REIMAGINED</div>
+  <h1>ASTRØ GOLD</h1>
+  <p>Explore our cosmic neighbourhood. Discover eight incredible planets, travel through space and challenge your knowledge.</p>
+  <a href="#solar" class="gold-btn">EXPLORE THE UNIVERSE ↓</a>
+</header>
+
+<section id="solar">
+  <div class="section-title">
+    <h2>THE ORBITING SOLAR SYSTEM</h2>
+    <p>Tap any planet or the Sun to jump straight to its description.</p>
+  </div>
+  <div class="space-section">
+    <div class="space-scene" id="spaceScene">
+      <div class="scene-label">TAP A PLANET OR THE SUN TO DISCOVER IT</div>
+    </div>
+    <div class="controls">
+      <button id="pauseBtn">⏸ Pause</button>
+      <button id="orbitBtn">◎ Hide orbits</button>
+      <label>Speed <input id="speed" type="range" min="0" max="3" step=".1" value="1"></label>
+    </div>
+    <div class="selected-info">
+      <h3 id="selectedName">The Sun</h3>
+      <p id="selectedText">The star at the centre of our solar system. Tap it to discover more!</p>
+    </div>
+  </div>
+</section>
+
+<section id="planets">
+  <div class="section-title">
+    <h2>EXPLORE THE CELESTIAL BODIES</h2>
+    <p>Discover the Sun and all eight planets.</p>
+  </div>
+  <main class="planet-list" id="planetList"></main>
+</section>
+
+<section id="game">
+  <div class="game-heading">
+    <div class="eyebrow">ASTRONAUT TRAINING</div>
+    <h2>PLANET RESCUE MISSION</h2>
+    <p>Answer space questions, collect points and become a Space Champion!</p>
+  </div>
+  <div class="game-box">
+    <div class="game-stats">
+      <div>Score: <strong id="score">0</strong></div>
+      <div>Streak: <strong id="streak">0</strong></div>
+      <div>Time: <strong id="timer">60</strong>s</div>
+    </div>
+    <div class="progress"><div id="progress"></div></div>
+    <div id="game-content">
+      <h3>READY FOR LAUNCH?</h3>
+      <p>You have 60 seconds to answer as many questions as possible. Are you ready, astronaut?</p>
+      <button class="gold-btn" onclick="startGame()">START MISSION</button>
+    </div>
+    <div id="feedback"></div>
+  </div>
+</section>
+
+<footer>ASTRØ GOLD. • KEEP EXPLORING</footer>
+
+<script type="module">
+import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
+
+const bodies=[
+ {name:"The Sun",color:0xffbf32,size:2.2,distance:"Centre of the solar system",day:"About 27 Earth days",year:"Not applicable",description:"The Sun is the star at the centre of our solar system. Its light and heat make life on Earth possible.",extra:"It is a huge ball of hot plasma and contains almost all the mass in our solar system."},
+ {name:"Mercury",color:0xaaa49d,size:.75,distance:"57.9 million km",day:"59 Earth days",year:"88 Earth days",description:"Mercury is the smallest planet and the closest planet to the Sun.",extra:"It has a rocky, crater-covered surface and almost no atmosphere."},
+ {name:"Venus",color:0xe5b76b,size:1.05,distance:"108.2 million km",day:"243 Earth days",year:"225 Earth days",description:"Venus is the hottest planet in our solar system.",extra:"Its thick atmosphere traps heat, making its surface extremely hot."},
+ {name:"Earth",color:0x2589df,size:1.12,distance:"149.6 million km",day:"24 hours",year:"365 days",description:"Earth is our home planet and the only known world with life.",extra:"It has liquid water, a protective atmosphere and one natural moon."},
+ {name:"Mars",color:0xd65d38,size:.88,distance:"227.9 million km",day:"24.6 hours",year:"687 Earth days",description:"Mars is known as the Red Planet because of its rusty colour.",extra:"It has giant volcanoes, deep valleys and polar ice caps."},
+ {name:"Jupiter",color:0xd5a36d,size:1.9,distance:"778.6 million km",day:"9.9 hours",year:"11.86 Earth years",description:"Jupiter is the largest planet in our solar system.",extra:"It is a gas giant with the enormous Great Red Spot storm."},
+ {name:"Saturn",color:0xd9c18b,size:1.65,distance:"1.43 billion km",day:"10.7 hours",year:"29.4 Earth years",description:"Saturn is famous for its spectacular rings.",extra:"Its rings are made mostly of ice and rocky material."},
+ {name:"Uranus",color:0x79d8dc,size:1.35,distance:"2.87 billion km",day:"17.2 hours",year:"84 Earth years",description:"Uranus is an icy giant that rotates on its side.",extra:"Methane in its atmosphere gives it a blue-green appearance."},
+ {name:"Neptune",color:0x3159dc,size:1.32,distance:"4.5 billion km",day:"16.1 hours",year:"165 Earth years",description:"Neptune is the farthest planet from the Sun.",extra:"It is a cold ice giant with extremely powerful winds."}
+];
+
+const sceneElement=document.getElementById("spaceScene");
+const scene=new THREE.Scene();
+const camera=new THREE.PerspectiveCamera(45,sceneElement.clientWidth/sceneElement.clientHeight,.1,100);
+camera.position.set(0,0,17);
+
+const renderer=new THREE.WebGLRenderer({alpha:true,antialias:true});
+renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));
+renderer.setSize(sceneElement.clientWidth,sceneElement.clientHeight);
+renderer.outputColorSpace=THREE.SRGBColorSpace;
+sceneElement.appendChild(renderer.domElement);
+
+scene.add(new THREE.AmbientLight(0xffffff,1.3));
+const sunLight=new THREE.PointLight(0xffd36b,100,100);
+scene.add(sunLight);
+
+// Sun
+const sun=new THREE.Mesh(
+ new THREE.SphereGeometry(.62,48,48),
+ new THREE.MeshBasicMaterial({color:0xffbf32})
+);
+sun.userData.bodyIndex=0;
+scene.add(sun);
+
+const sunGlow=new THREE.PointLight(0xffbd35,3,8);
+scene.add(sunGlow);
+
+// Stars
+const starPositions=[];
+for(let i=0;i<700;i++){
+ starPositions.push((Math.random()-.5)*28,(Math.random()-.5)*17,-2-Math.random()*8);
+}
+const starGeometry=new THREE.BufferGeometry();
+starGeometry.setAttribute("position",new THREE.Float32BufferAttribute(starPositions,3));
+scene.add(new THREE.Points(starGeometry,new THREE.PointsMaterial({color:0xffffff,size:.035})));
+
+const orbitObjects=[];
+
+bodies.slice(1).forEach((planet,index)=>{
+ const radius=1.2+index*.67;
+ const group=new THREE.Group();
+ scene.add(group);
+
+ const points=[];
+ for(let i=0;i<180;i++){
+  const angle=i/180*Math.PI*2;
+  points.push(new THREE.Vector3(Math.cos(angle)*radius,Math.sin(angle)*radius,0));
+ }
+
+ const line=new THREE.LineLoop(
+  new THREE.BufferGeometry().setFromPoints(points),
+  new THREE.LineBasicMaterial({color:0x80672b,transparent:true,opacity:.48})
+ );
+ scene.add(line);
+
+ const mesh=new THREE.Mesh(
+  new THREE.SphereGeometry(planet.size*.19,48,48),
+  new THREE.MeshStandardMaterial({color:planet.color,roughness:.8})
+ );
+ mesh.position.x=radius;
+ mesh.userData.bodyIndex=index+1;
+ group.add(mesh);
+
+ if(planet.name==="Saturn"){
+  const ring=new THREE.Mesh(
+   new THREE.RingGeometry(.39,.62,80),
+   new THREE.MeshBasicMaterial({color:0xd5c08a,side:THREE.DoubleSide})
+  );
+  ring.rotation.x=.35;
+  mesh.add(ring);
+ }
+
+ group.rotation.z=index*.8;
+ orbitObjects.push({group,mesh,line,speed:.35/(1+index*.24)});
+});
+
+let paused=false,showOrbits=true,speed=1;
+
+function resizeScene(){
+ const w=sceneElement.clientWidth,h=sceneElement.clientHeight;
+ camera.aspect=w/h;
+ camera.updateProjectionMatrix();
+ renderer.setSize(w,h);
+}
+new ResizeObserver(resizeScene).observe(sceneElement);
+
+function animate(){
+ requestAnimationFrame(animate);
+ if(!paused){
+  sun.rotation.y+=.003;
+  orbitObjects.forEach(o=>{
+   o.group.rotation.z+=o.speed*speed*.009;
+   o.mesh.rotation.y+=.006;
+  });
+ }
+ renderer.render(scene,camera);
+}
+animate();
+
+// Navigation to description
+function discoverBody(index){
+ const body=bodies[index];
+
+ document.getElementById("selectedName").textContent=body.name;
+ document.getElementById("selectedText").textContent=body.description+" "+body.extra;
+
+ const card=document.getElementById("card-"+index);
+
+ if(card){
+  document.querySelectorAll(".planet-card").forEach(c=>c.classList.remove("active"));
+  card.classList.add("active");
+
+  card.scrollIntoView({
+   behavior:"smooth",
+   block:"center"
+  });
+ }
+}
+
+// Click detection includes the Sun AND every planet.
+const raycaster=new THREE.Raycaster();
+const pointer=new THREE.Vector2();
+
+renderer.domElement.addEventListener("pointerdown",event=>{
+ const rect=renderer.domElement.getBoundingClientRect();
+ pointer.x=((event.clientX-rect.left)/rect.width)*2-1;
+ pointer.y=-((event.clientY-rect.top)/rect.height)*2+1;
+ raycaster.setFromCamera(pointer,camera);
+
+ const targets=[sun,...orbitObjects.map(o=>o.mesh)];
+ const hits=raycaster.intersectObjects(targets);
+
+ if(hits.length){
+  discoverBody(hits[0].object.userData.bodyIndex);
+ }
+});
+
+document.getElementById("pauseBtn").onclick=()=>{
+ paused=!paused;
+ document.getElementById("pauseBtn").textContent=paused?"▶ Resume":"⏸ Pause";
+};
+
+document.getElementById("orbitBtn").onclick=()=>{
+ showOrbits=!showOrbits;
+ orbitObjects.forEach(o=>o.line.visible=showOrbits);
+ document.getElementById("orbitBtn").textContent=showOrbits?"◎ Hide orbits":"◎ Show orbits";
+};
+
+document.getElementById("speed").oninput=e=>speed=Number(e.target.value);
+
+// Create a card for the Sun and all eight planets.
+const list=document.getElementById("planetList");
+
+bodies.forEach((p,index)=>{
+ const card=document.createElement("article");
+ card.className="planet-card"+(index===0?" sun-card":"");
+ card.id="card-"+index;
+
+ card.innerHTML=`
+  <div class="planet-art"><canvas></canvas></div>
+  <div class="planet-info">
+   <div class="eyebrow">${index===0?"OUR STAR":"PLANET 0"+index}</div>
+   <h3>${p.name}</h3>
+   <p>${p.description}</p>
+   <div class="planet-stats">
+    <div class="stat">DISTANCE<strong>${p.distance}</strong></div>
+    <div class="stat">DAY<strong>${p.day}</strong></div>
+    <div class="stat">YEAR<strong>${p.year}</strong></div>
+   </div>
+   <button class="more-btn">DISCOVER MORE +</button>
+   <div class="extra">${p.extra}</div>
+  </div>
+ `;
+
+ list.appendChild(card);
+
+ card.addEventListener("click",()=>{
+  document.querySelectorAll(".planet-card").forEach(c=>c.classList.remove("active"));
+  card.classList.add("active");
+  document.getElementById("selectedName").textContent=p.name;
+  document.getElementById("selectedText").textContent=p.description+" "+p.extra;
+ });
+
+ card.querySelector(".more-btn").addEventListener("click",e=>{
+  e.stopPropagation();
+  const extra=card.querySelector(".extra");
+  extra.classList.toggle("show");
+  e.target.textContent=extra.classList.contains("show")?"SHOW LESS −":"DISCOVER MORE +";
+ });
+
+ // 3D model for each card
+ const canvas=card.querySelector("canvas");
+ const smallScene=new THREE.Scene();
+ const smallCamera=new THREE.PerspectiveCamera(40,1,.1,100);
+ smallCamera.position.z=4.5;
+
+ const smallRenderer=new THREE.WebGLRenderer({canvas,alpha:true,antialias:true});
+ smallRenderer.setPixelRatio(Math.min(devicePixelRatio,1.2));
+ smallScene.add(new THREE.AmbientLight(0xffffff,1.5));
+
+ const light=new THREE.DirectionalLight(0xffffff,3);
+ light.position.set(-3,3,5);
+ smallScene.add(light);
+
+ const ball=new THREE.Mesh(
+  new THREE.SphereGeometry(index===0?1:.85,48,48),
+  new THREE.MeshStandardMaterial({color:p.color,roughness:.8})
+ );
+ smallScene.add(ball);
+
+ if(p.name==="Saturn"){
+  const ring=new THREE.Mesh(
+   new THREE.RingGeometry(1.1,1.7,80),
+   new THREE.MeshBasicMaterial({color:0xcdbb91,side:THREE.DoubleSide})
+  );
+  ring.rotation.x=-.3;
+  ball.add(ring);
+ }
+
+ let visible=false;
+ new IntersectionObserver(entries=>{visible=entries[0].isIntersecting}).observe(card);
+
+ function drawCard(){
+  if(!canvas.isConnected)return;
+  if(visible){
+   const w=canvas.clientWidth,h=canvas.clientHeight;
+   if(w&&h){
+    smallRenderer.setSize(w,h,false);
+    smallCamera.aspect=w/h;
+    smallCamera.updateProjectionMatrix();
+    ball.rotation.y+=.008;
+    smallRenderer.render(smallScene,smallCamera);
+   }
+  }
+  requestAnimationFrame(drawCard);
+ }
+ drawCard();
+});
+</script>
+
+<script>
+const questions=[
+ ["Which planet is known as the Red Planet?","Mars",["Venus","Mars","Mercury","Neptune"]],
+ ["Which is the largest planet?","Jupiter",["Earth","Saturn","Jupiter","Uranus"]],
+ ["Which planet is famous for its rings?","Saturn",["Saturn","Mars","Venus","Earth"]],
+ ["Which planet is closest to the Sun?","Mercury",["Earth","Mercury","Mars","Jupiter"]],
+ ["Which planet is our home?","Earth",["Venus","Neptune","Earth","Uranus"]],
+ ["Which planet rotates on its side?","Uranus",["Mars","Uranus","Jupiter","Mercury"]],
+ ["Which is the farthest planet from the Sun?","Neptune",["Saturn","Jupiter","Neptune","Earth"]],
+ ["Which planet is the hottest?","Venus",["Mercury","Venus","Mars","Jupiter"]],
+ ["What is the name of our star?","The Sun",["Sirius","Polaris","The Sun","Vega"]],
+ ["Which planet has the Great Red Spot?","Jupiter",["Jupiter","Saturn","Neptune","Mars"]],
+ ["Which planet has the shortest year?","Mercury",["Earth","Mercury","Venus","Mars"]],
+ ["Which planet is an ice giant?","Neptune",["Mars","Jupiter","Neptune","Venus"]]
+];
+
+let score=0,streak=0,time=60,current=0,playing=false,timer=null,order=[],token=0;
+const content=document.getElementById("game-content");
+const feedback=document.getElementById("feedback");
+
+function updateStats(){
+ document.getElementById("score").textContent=score;
+ document.getElementById("streak").textContent=streak;
+ document.getElementById("timer").textContent=time;
+ document.getElementById("progress").style.width=(current/questions.length*100)+"%";
+}
+
+function startGame(){
+ clearInterval(timer);
+ score=0;streak=0;time=60;current=0;playing=true;token++;
+ order=[...questions].sort(()=>Math.random()-.5);
+ feedback.textContent="";
+ updateStats();
+ showQuestion();
+
+ timer=setInterval(()=>{
+  time--;
+  updateStats();
+  if(time<=0)endGame();
+ },1000);
+}
+
+function showQuestion(){
+ if(!playing)return;
+ if(current>=order.length){endGame();return}
+
+ const q=order[current];
+ content.innerHTML=`
+  <h3>${q[0]}</h3>
+  <div class="answers">
+   ${q[2].map(a=>`<button class="answer-btn">${a}</button>`).join("")}
+  </div>
+ `;
+
+ content.querySelectorAll(".answer-btn").forEach(button=>{
+  button.onclick=()=>checkAnswer(button.textContent);
+ });
+ feedback.textContent="";
+ updateStats();
+}
+
+function checkAnswer(answer){
+ if(!playing)return;
+ const q=order[current];
+
+ content.querySelectorAll("button").forEach(b=>b.disabled=true);
+
+ if(answer===q[1]){
+  score+=10;streak++;
+  feedback.textContent="CORRECT! +10 POINTS";
+  feedback.style.color="#8ce8a7";
+ }else{
+  streak=0;
+  feedback.textContent="NOT QUITE! The correct answer is "+q[1];
+  feedback.style.color="#ff9999";
+ }
+
+ current++;
+ updateStats();
+ const thisToken=++token;
+
+ setTimeout(()=>{
+  if(playing&&thisToken===token)showQuestion();
+ },850);
+}
+
+function endGame(){
+ if(!playing)return;
+ playing=false;
+ clearInterval(timer);
+ token++;
+
+ const message=score>=80?"SPACE LEGEND!":score>=50?"GREAT EXPLORER!":"KEEP TRAINING, ASTRONAUT!";
+
+ content.innerHTML=`
+  <h3>MISSION COMPLETE!</h3>
+  <p>${message}</p>
+  <h2 style="color:#FFD700;font:900 40px Orbitron">${score} POINTS</h2>
+  <p>You answered ${current} questions.</p>
+  <button class="gold-btn" onclick="startGame()">PLAY AGAIN</button>
+ `;
+ feedback.textContent="Thanks for exploring the solar system!";
+ feedback.style.color="#FFD700";
+ document.getElementById("progress").style.width="100%";
+}
+window.startGame=startGame;
+</script>
+</body>
+</html>
